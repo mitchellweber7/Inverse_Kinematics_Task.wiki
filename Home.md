@@ -6,4 +6,4 @@ Part 2.
 Part 3.
 The way this code could be used is by setting up a control loop program, then calling the inverse kinematic function when a new input occurs. The new Cartesian space input is converted to joint angles, which can be sent to the motor controllers to initiate the movement. The drawback of an iterative algorithm is that the program must wait for the iteration to stop. If converging on the solution takes a long time, or it does not converge at all then the robot may not move in time. This depends on the frequency of new inputs into the system. The IK algorithm could be timed and have a stop condition based on the timer.
 
-The API could 
+Some common use cases for offline use may be analysing statistics about the iterations, graphing the errors, checking the time it takes to solve. The real-time use considerations would be to optimise it's run time, record statistics or adjust the error stop condition, just to name some examples. For real-time use it may be desirable to make the program into a ROS node that subscribes to a signal for doing the IK calculation and then publishes the resulting angles.
