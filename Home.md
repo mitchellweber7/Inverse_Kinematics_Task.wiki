@@ -4,6 +4,7 @@ The file called ar_ik_api.cpp handles part 1. It will print the calculated angle
 <img src="https://github.com/mitchellweber7/Inverse_Kinematics_Task/blob/master/planar_robot.jpg" width=25% height=25%>
 
 Part 2.
+The API code is in ar_ik_api.cpp where an example of using the API is in user.cpp. The API contains functions for calculating the inverse kinematics based on the goal in an Eigen Transformation object, the forward kinematics based from three input angles, graphing the error values by iteration and timing the inverse kinematics function. 
 
 Part 3.
 The way this code could be used is by setting up a control loop program, then calling the inverse kinematic function when a new input occurs. The new Cartesian space input is converted to joint angles, which can be sent to the motor controllers to initiate the movement. The drawback of an iterative algorithm is that the program must wait for the iteration to stop. If converging on the solution takes a long time, or it does not converge at all then the robot may not move in time. This depends on the frequency of new inputs into the system. The IK algorithm could be timed and have a stop condition based on the timer.
