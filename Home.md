@@ -1,7 +1,9 @@
 Part 1.
-The file called ar_ik_api.cpp handles part 1. It will print the calculated angles q(0), q(1) and q(2) as well as input them into the forward kinematic function to check the result.
+The file called ar_ik_api.cpp handles part 1. It will print the calculated angles q(0), q(1) and q(2) as well as input them into the forward kinematic function to check the result. It is assumed that every joint can move from $-pi$ to $pi$. 
 
 Part 2.
 
 Part 3.
+The way this code could be used is by setting up a control loop program, then calling the inverse kinematic function when a new input occurs. The new Cartesian space input is converted to joint angles, which can be sent to the motor controllers to initiate the movement. The drawback of an iterative algorithm is that the program must wait for the iteration to stop. If converging on the solution takes a long time, or it does not converge at all then the robot may not move in time. This depends on the frequency of new inputs into the system. The IK algorithm could be timed and have a stop condition based on the timer.
 
+The API could 
